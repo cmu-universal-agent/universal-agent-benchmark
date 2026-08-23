@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    name: ${{ matrix.name }} / Python 3.12
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: OpenAI Agents SDK
+            requirements: frameworks/openai_agents_sdk/requirements.txt
+            wrapper_tests: tests/openai_agents_sdk
+          - name: LangGraph
+            requirements: frameworks/langgraph_agent/requirements.txt
+            wrapper_tests: tests/langgraph_agent
+          - name: CrewAI
+            requirements: frameworks/crewai_agent/requirements.txt
+            wrapper_tests: tests/crewai_agent
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.requirements }}
+
+      - name: Install pinned dependencies
+        run: python -m pip install --disable-pip-version-check -r "${{ matrix.requirements }}"
+
+      - name: Check dependency consistency
+        run: python -m pip check
+
+      - name: Run shared offline tests
+        run: python -m unittest $(find tests -maxdepth 1 -type f -name 'test_*.py' ! -name 'test_crewai*.py' -printf 'tests.%f\n' | sed 's/\.py$//')
+
+      - name: Run framework wrapper tests
+        run: python -m unittest discover -s "${{ matrix.wrapper_tests }}" -p 'test_*.py'
+
+      - name: Run CrewAI integration tests
+        if: matrix.name == 'CrewAI'
+        run: python -m unittest discover -s tests -p 'test_crewai*.py'
+
+      - name: Validate public contracts
+        if: matrix.name == 'OpenAI Agents SDK'
+        run: |
+          python scripts/validate_contract_fixtures.py
+          python scripts/validate_adapter_contracts.py
+          python scripts/validate_shared_tool_contracts.py
