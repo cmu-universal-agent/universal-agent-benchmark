@@ -106,12 +106,11 @@ result.
 | `case_id`, `task_id`, `framework`, `experiment_id`, result run ID | Result JSONL; result run ID is `run_id` |
 | `logical_run_id`, `repeat`, `attempt`, `status`, `rerun_reason` | Attempt ledger |
 
-Automatic joining is **pending**. The current result JSONL lacks
-`logical_run_id` and `attempt`, while the attempt ledger lacks the corresponding
-result `run_id`. Suitability reporting and dashboard grouping also do not yet
-preserve repeats/attempts. Until a follow-up runner/report integration change
-adds an unambiguous join key and repeat-safe grouping, record both references
-manually and do not claim automated run-matrix completeness.
+Automatic joining is implemented. Each result row records `logical_run_id`,
+`repeat`, and `attempt`; the append-only attempt ledger records the matching
+`result_run_id`. Reports and dashboards preserve separate repeats and attempts,
+so populate this table from the joined records rather than matching rows by
+case and framework alone.
 
 The runner currently enforces a non-empty rerun reason and at most two
 attempts; it does not validate the prior failure class. Before attempt `2`, a

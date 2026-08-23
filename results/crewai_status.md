@@ -54,8 +54,8 @@ maintained separately from generated cross-framework result tables.
 | Raw metadata | Supported and captured | Shared adapter metadata is augmented with token-availability details, additional CrewAI usage fields, forwarded-setting names, and selected tool names. No API keys are recorded. |
 | Prohibited tool attempts | Supported by CrewAI but not currently captured | Tool filtering prevents exposure, but an attempted name that was never supplied to the Agent does not create a CrewAI/shared tool-call event. |
 | Provider retry details and partial failure usage | Supported by CrewAI but not currently captured | A failed kickoff does not reliably expose a `CrewOutput`, so partial token totals and provider retry details are unavailable through the current execution boundary. |
-| Canonical E5 tau-retail calls and simulator state | Requires shared infrastructure | The repository does not yet expose the tau-retail tool registry/simulator bridge used by all frameworks. CrewAI can discover E5 cases but cannot perform valid live E5 execution until that shared bridge exists. |
-| Formal run-log schema serialization | Requires shared infrastructure | The adapter writes the existing flat `AgentRunResult` through `append_result`; it does not introduce a second result format. |
+| Canonical E5 tau-retail calls and simulator state | Supported and captured | CrewAI registers the shared 16-tool tau-retail contract through its framework-native tool layer and records schema-valid traces/final state through the shared runtime. |
+| Formal run-log schema serialization | Supported and captured | The adapter writes the shared `AgentRunResult` through `append_result`, including logical-run, repeat, and attempt identifiers supplied by the unified runner. |
 
 ## Tool policy
 
@@ -67,10 +67,11 @@ maintained separately from generated cross-framework result tables.
 - Filtering occurs before CrewAI Agent construction. Prompt text cannot add a
   tool.
 
-Only the legacy medical literature and e-commerce review-history tools are
-currently registered. H1, H2, H4, H5, E1, E2, and E3 cases without live tools
-can execute. Valid E5 live execution remains blocked on shared tau-retail
-infrastructure.
+The shared runtime registers the healthcare and e-commerce tools used by the
+non-E5 tasks and routes E5 to the canonical 16-tool tau-retail wrapper. The
+CrewAI wrapper has offline contract evidence and was used in the completed
+formal controlled pilot; live provider execution still depends on the frozen
+local environment and credentials.
 
 ## Core execution and validation
 

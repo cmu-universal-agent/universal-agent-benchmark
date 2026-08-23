@@ -23,7 +23,9 @@ class GeneratePilotDashboardTests(unittest.TestCase):
                 })
         repeats = [
             {"case_id": task["representative_case_id"], "task_id": task["task_id"],
-             "framework": framework, "observations": [1, 1, 1], "complete": True, "stable": True}
+             "framework": framework,
+             "observations": ["fail", "fail", "fail"] if task["task_id"] == "E5" else [1, 1, 1],
+             "complete": True, "stable": True}
             for task in pilot_dashboard.WS4_TASKS
             for framework in pilot_dashboard.KNOWN_FRAMEWORK_ORDER
         ]
@@ -85,6 +87,10 @@ class GeneratePilotDashboardTests(unittest.TestCase):
         self.assertIn('id="metric-filter"', html)
         self.assertIn('class="framework-toggle"', html)
         self.assertIn("Framework suitability matrix", html)
+        self.assertIn("Targeted repeat history", html)
+        self.assertIn("Observation 1 · main", html)
+        self.assertIn('class="repeat-row" data-task="H1"', html)
+        self.assertIn('document.querySelectorAll(".repeat-row")', html)
         self.assertIn("invalid sweep — not comparable", html)
         self.assertIn('data-task="H1"', html)
         self.assertNotIn("experiment_id", html)
@@ -148,6 +154,20 @@ class GeneratePilotDashboardTests(unittest.TestCase):
         aggregate["targeted_repeats"][0]["observations"] = []
 
         with self.assertRaisesRegex(ValueError, "three observations"):
+            pilot_dashboard.build_payload(aggregate, freeze)
+
+    def test_aggregate_rejects_invalid_repeat_observation(self) -> None:
+        aggregate, freeze = self._aggregate()
+        aggregate["targeted_repeats"][0]["observations"] = [1, 2, 3]
+
+        with self.assertRaisesRegex(ValueError, "scores between 0 and 1"):
+            pilot_dashboard.build_payload(aggregate, freeze)
+
+        aggregate, freeze = self._aggregate()
+        e5 = next(row for row in aggregate["targeted_repeats"] if row["task_id"] == "E5")
+        e5["observations"] = [{}, "fail", "fail"]
+
+        with self.assertRaisesRegex(ValueError, "pass, fail, or error"):
             pilot_dashboard.build_payload(aggregate, freeze)
 
     def test_aggregate_rejects_pending_h5_scoring(self) -> None:

@@ -1,7 +1,7 @@
 # WS5 — Lanfang Failure Analysis / Limitations Package
 
 Owner: Lanfang Hai
-Prepared: 2026-08-18; revised 2026-08-19
+Prepared: 2026-08-18; revised 2026-08-22
 
 **Canonical deliverables for Mickey** live in this folder.
 
@@ -9,9 +9,9 @@ Prepared: 2026-08-18; revised 2026-08-19
 
 | File | Status | Mickey action |
 |---|---|---|
-| `limitations_deliverable.md` | **Ready to paste** | § Limitations and claim boundary (once; includes scope/claim boundary) |
-| `failure_taxonomy_adjudication_summary.md` | **Ready to paste** | Appendix § Failure taxonomy and adjudication (includes F1–F6 adjudication) |
-| `main_findings_deliverable.md` | **C1–C6 owner-approved** | Integrate F1–F6 now; publish only after release authorization |
+| `limitations_deliverable.md` | **Reflected in report** | Verify § Limitations and claim boundary remains unchanged during copyediting |
+| `failure_taxonomy_adjudication_summary.md` | **Methodology summarized** | Keep this file as the detailed adjudication source for the appendix |
+| `main_findings_deliverable.md` | **Integrated** | F1–F6 are in the report; publish only after release authorization |
 | `exclusion_list.md` | Exclusion policy | Use summary counts only; keep raw evidence local |
 
 ## Gate / tense
@@ -23,8 +23,8 @@ tense and the public protocol/execution identity per `limitations_deliverable.md
 without publishing the private experiment ID, raw cases, gold, traces, run IDs,
 hashes, or local paths.
 
-## Lanfang next steps
+## Remaining next steps
 
-1. Integrate the approved F1–F6 wording into Mickey's report draft
-2. Keep any redacted case-study working files local until public release
-3. Preserve the C4 exact-match limitation during final copyediting
+1. Keep any redacted case-study working files local until public release
+2. Preserve the C4 exact-match limitation during final copyediting
+3. Obtain explicit public-release authorization before publishing aggregates

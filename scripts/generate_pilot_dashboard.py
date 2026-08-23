@@ -213,6 +213,17 @@ def _validate_aggregate(aggregate: dict, freeze: dict) -> None:
             raise ValueError("targeted-repeat case_id does not match the frozen representative ID")
         if type(row["observations"]) is not list or len(row["observations"]) != 3:
             raise ValueError("each targeted-repeat row must contain three observations")
+        if row["task_id"] == "E5":
+            if any(
+                type(value) is not str or value not in {"pass", "fail", "error"}
+                for value in row["observations"]
+            ):
+                raise ValueError("E5 repeat observations must be pass, fail, or error")
+        elif any(
+            type(value) not in (int, float) or not isfinite(value) or not 0 <= value <= 1
+            for value in row["observations"]
+        ):
+            raise ValueError("non-E5 repeat observations must be scores between 0 and 1")
     if not all(row["complete"] for row in aggregate["targeted_repeats"]):
         raise ValueError("all 24 targeted-repeat rows must be complete")
 
@@ -402,6 +413,33 @@ def _suitability_matrix_html(payload: dict) -> str:
     """
 
 
+def _repeat_history_html(payload: dict) -> str:
+    rows = []
+    for row in payload["aggregate"]["targeted_repeats"]:
+        observations = "".join(
+            f'<td class="mono">{value:.1%}</td>'
+            if type(value) in (int, float)
+            else f'<td class="mono">{escape(value)}</td>'
+            for value in row["observations"]
+        )
+        stability = "stable" if row["stable"] else "varied"
+        rows.append(
+            f'<tr class="repeat-row" data-task="{row["task_id"]}" data-framework="{row["framework"]}">'
+            f'<td>{FRAMEWORK_LABELS[row["framework"]]}</td>'
+            f'<td class="mono">{row["case_id"]}</td>{observations}'
+            f'<td><span class="repeat-status {stability}">{stability}</span></td></tr>'
+        )
+    return f"""
+    <section>
+      <div class="section-head"><h2>Targeted repeat history</h2><span>same representative case · three observations per framework</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Framework</th><th>Representative case</th>
+        <th>Observation 1 · main</th><th>Observation 2</th><th>Observation 3</th><th>Stability</th>
+      </tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+      <p class="hint">Non-E5 observations are frozen task-specific scores. E5 observations are final verdicts. Filters above keep frameworks and task aligned.</p>
+    </section>
+    """
+
+
 def _results_html(payload: dict) -> str:
     aggregate = payload["aggregate"]
     if aggregate is None:
@@ -433,6 +471,7 @@ def _results_html(payload: dict) -> str:
       </div>
     </section>
     {_suitability_matrix_html(payload)}
+    {_repeat_history_html(payload)}
     <section>
       <div class="section-head"><h2>Operational detail</h2><span>filtered by the same controls</span></div>
       <div class="table-wrap"><table><thead><tr><th>Task</th><th>Framework</th><th>N</th><th>Process success</th>
@@ -490,6 +529,9 @@ def _interaction_script(payload: dict) -> str:
   const render = () => {{
     const active = new Set(toggles.filter((toggle) => toggle.checked).map((toggle) => toggle.dataset.framework));
     document.querySelectorAll(".result-row").forEach((row) => {{
+      row.hidden = row.dataset.task !== task.value || !active.has(row.dataset.framework);
+    }});
+    document.querySelectorAll(".repeat-row").forEach((row) => {{
       row.hidden = row.dataset.task !== task.value || !active.has(row.dataset.framework);
     }});
     document.querySelectorAll(".matrix-row").forEach((row) => {{
@@ -600,6 +642,9 @@ HTML_TEMPLATE = """<!doctype html>
   .score {{ display: inline-block; min-width: 54px; padding: 4px 7px; border-radius: 7px; font: 700 12px ui-monospace, monospace; }}
   .score.score {{ color: var(--ok); background: #DBF0E7; }}
   .score.invalid {{ color: #7A271A; background: #FEE4E2; }}
+  .repeat-status {{ display: inline-block; padding: 3px 7px; border-radius: 7px; font: 700 11px ui-monospace, monospace; }}
+  .repeat-status.stable {{ color: var(--ok); background: #DBF0E7; }}
+  .repeat-status.varied {{ color: #7A271A; background: #FEE4E2; }}
   details {{ margin-top: 8px; }}
   summary {{ cursor: pointer; color: var(--muted); font-weight: 700; margin-bottom: 12px; }}
   [hidden] {{ display: none !important; }}
