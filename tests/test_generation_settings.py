@@ -273,7 +273,7 @@ class OpenAIAgentsGenerationSettingsTests(unittest.TestCase):
             self.runner.Agent,
             "__init__",
             side_effect=RuntimeError("stop after model construction"),
-        ) as constructor:
+        ) as constructor, patch.object(self.runner, "_configure_openai_client"):
             with self.assertRaisesRegex(RuntimeError, "model construction"):
                 self.runner._build_agent("smoke_test", [], settings)
 

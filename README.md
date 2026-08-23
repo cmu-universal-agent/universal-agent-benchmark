@@ -1,5 +1,7 @@
 # Universal Agent Benchmark
 
+[![CI](https://github.com/cmu-universal-agent/universal-agent-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/cmu-universal-agent/universal-agent-benchmark/actions/workflows/ci.yml)
+
 Compare **LangGraph**, **CrewAI**, and **OpenAI Agents SDK** under one controlled
 protocol across eight healthcare and ecommerce/retail task families. The
 benchmark asks **where each framework breaks** while holding the model,
@@ -289,6 +291,10 @@ stale.
 | `scripts/validate_shared_tool_contracts.py` | No-tool / success / failure tool traces |
 | `scripts/validate_dataset_specs.py` | H2/H4 spec consistency |
 | `scripts/validate_contract_fixtures.py` | Valid/invalid schema fixtures in `tests/fixtures/` |
+
+GitHub Actions runs the shared offline suite and each framework wrapper suite
+in isolated Python 3.12 jobs using the pinned requirements. CI makes no API
+calls and does not require provider credentials or private evaluation data.
 
 ---
 
