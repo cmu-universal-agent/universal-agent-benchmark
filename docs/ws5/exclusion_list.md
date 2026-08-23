@@ -18,8 +18,8 @@ Give Mickey **summary counts only**. Do not commit raw JSONL or ledger excerpts.
 | Stress-test variants | Out of formal delivery scope | N/A |
 | Public synthetic `RETAIL-E5-001` | Not formal case `E5-001` | N/A |
 
-Reference: `results/preliminary_technical_smoke_20260717.md` (local engineering
-record only).
+The excluded v1.x engineering evidence remains recoverable in repository
+history and is not part of the final delivery tree.
 
 ---
 

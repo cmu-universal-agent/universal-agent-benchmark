@@ -176,7 +176,7 @@ Infrastructure and protocol issues must not be reported as model weaknesses.
 2. **Classify** root cause using this taxonomy.
 3. **Confirm** with Chloe if `evaluator_or_gold` is suspected.
 4. **Confirm** with Jessica if `framework_adapter` is suspected.
-5. **Record** in case study template (see `docs/case_study_template.md`).
+5. **Record** in a local-only case-study draft and redact before sharing.
 6. **Do not** re-run to improve scores; only infrastructure reruns per protocol.
 
 ## Claim boundary

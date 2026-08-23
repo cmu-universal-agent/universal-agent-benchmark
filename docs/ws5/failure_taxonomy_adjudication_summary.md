@@ -88,7 +88,7 @@ shows a valid plan with wrong business outcome.
 4. **Root-cause assignment** — Apply precedence; add secondary tags (`cross_framework_divergence`,
    `repeat_inconsistency`, `tool_plan_error`, etc.).
 5. **Owner escalation** — `evaluator_or_gold` → Chloe; `framework_adapter` → Jessica.
-6. **Case study** — Complete `docs/case_study_template.md` locally; redact before share.
+6. **Case study** — Draft locally and redact before sharing.
 7. **Aggregate boundary** — Use only Chloe-approved aggregate definitions and do
    not publish them until public-release authorization is explicit.
 
