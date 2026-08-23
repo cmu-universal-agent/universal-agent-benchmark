@@ -133,8 +133,8 @@ non-blocking phrasing reservation.
 | 5 | F5 schema-invalid separation | Adjudicated |
 | 6 | F6 H4 zero full-case pass | Adjudicated (provisional root cause) |
 
-Additional case studies beyond these six may be drafted locally from
-`docs/case_study_template.md`; keep them private until release authorization.
+Additional case studies beyond these six may be drafted locally; keep them
+private until release authorization.
 
 ---
 

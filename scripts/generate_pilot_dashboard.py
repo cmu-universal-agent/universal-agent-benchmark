@@ -17,10 +17,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.generate_dashboard import FRAMEWORK_COLORS, FRAMEWORK_LABELS, KNOWN_FRAMEWORK_ORDER
-
 OUTPUT_PATH = ROOT / "results" / "pilot_dashboard.html"
 REPORT_PATH = ROOT / "docs" / "experiment_report_skeleton.md"
+
+FRAMEWORK_LABELS = {
+    "langgraph": "LangGraph",
+    "openai_agents_sdk": "OpenAI Agents SDK",
+    "crewai": "CrewAI",
+}
+FRAMEWORK_COLORS = {
+    "langgraph": "#3B4CC0",
+    "openai_agents_sdk": "#0E8F8F",
+    "crewai": "#B0476A",
+}
+KNOWN_FRAMEWORK_ORDER = ["langgraph", "openai_agents_sdk", "crewai"]
 
 # Frozen per docs/representative_case_ids.md and docs/experiment_report_skeleton.md.
 WS4_TASKS = [

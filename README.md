@@ -137,12 +137,11 @@ separate permission.
 | `frameworks/` | OpenAI Agents SDK, LangGraph, and CrewAI wrappers |
 | `verticals/` | Public developer fixtures and the synthetic retail environment |
 | `schemas/` | Benchmark case, output, tool-call, run-log, and retail evidence schemas |
-| `scripts/` | Environment setup and benchmark orchestration; validation; reports; dashboard generation |
+| `scripts/` | Environment setup, benchmark orchestration, validation, and formal dashboard generation |
 | `tests/` | Unit tests, wrapper evidence tests, and schema fixtures |
-| `docs/` | Formal protocol/report; methodology; findings/limitations; developer references |
-| `results/` | Committed public reports; `results/metrics/` is gitignored |
-| `evaluator_data/` | Evaluator-only templates that are never passed to agents |
-| `mappings/`, `splits/`, `tools/` | Label mappings, split manifests, and tool registry material |
+| `docs/` | Formal protocol/report, methodology, and findings/limitations |
+| `evaluator_data/` | Evaluator policies and specifications that are never passed to agents |
+| `mappings/`, `tools/` | Approved label mappings and the canonical tool registry |
 
 ## Documentation
 
@@ -160,8 +159,6 @@ Start with these files:
    retail methodology, validation evidence, and exclusions.
 6. [Core-pilot data preparation](docs/core_pilot_data_preparation.md): local
    review-input reconstruction.
-7. [Advanced developer workflows](docs/advanced_developer_workflows.md):
-   dataset utilities, runner options, smoke tools, and report scripts.
 
 ## Contribution and privacy rules
 
