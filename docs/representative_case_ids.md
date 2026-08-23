@@ -56,9 +56,9 @@ owner approval, and revalidation of the affected preflight/repeat plan.
 - Until runner-side eligibility validation exists, a human reviewer must verify
   the prior attempt was an infrastructure failure before authorizing attempt
   `2`; a non-empty reason alone is not proof of eligibility.
-- Automatic result/ledger/report joining is pending PR #27 integration.
-  Preserve both attempt-ledger and result `run_id` references manually without
-  folding repeats or failed attempts until that gate passes.
+- Automatic result/ledger/report joining is implemented. Result rows carry
+  `logical_run_id`, `repeat`, and `attempt`; the attempt ledger carries the
+  matching `result_run_id`. Reports retain distinct repeats and attempts.
 
 ## Approval record
 

@@ -19,8 +19,8 @@ evidence remain in the private execution record.
   2026-08-02/03 with final metric decisions on 2026-08-10; 24/24 fresh
   preflight and 228/228 formal result logical runs are complete. Chloe's 30 H5
   annotations are applied, the privacy boundary is confirmed, and Chloe
-  approved C1–C6; C4 has a non-blocking phrasing reservation. Downstream
-  dashboard/report reconciliation and public-release authorization remain
+  approved C1–C6; C4 has a non-blocking phrasing reservation. Report and
+  dashboard reconciliation are complete; public-release authorization remains
   pending.
 
 The formal v2.0 execution passed the frozen-manifest, evaluator, environment,
@@ -123,11 +123,93 @@ policy-permitted infrastructure reruns remain separate attempts.
   public release remains pending.
 - Framework comparison: limited to the owner-approved claims; no overall-winner
   claim is permitted.
-- Figures: `scripts/generate_pilot_dashboard.py` defaults to a no-result
-  placeholder. It can render an ignored local candidate only when supplied a
-  matching allowlisted aggregate and privacy-confirmed freeze record; it
-  rejects extra fields and does not expose the private experiment ID. Claims
-  approval is complete; public-release authorization remains a separate gate.
+- Figures: `scripts/generate_pilot_dashboard.py` renders an interactive local
+  dashboard with vertical, task, framework, and metric controls when supplied
+  a matching allowlisted aggregate and privacy-confirmed freeze record. The
+  generated HTML remains ignored, rejects extra fields, and does not expose the
+  private experiment ID. Claims approval is complete; public-release
+  authorization remains a separate gate.
+
+## Main findings
+
+Each approved finding lists its symptom, root-cause category, and narrow claim.
+They are task-specific observations from the frozen controlled pilot and do not
+establish an overall framework ranking.
+
+### F1 — Representative repeat instability (E2-REVIEW-001)
+
+On **E2-REVIEW-001** with **OpenAI Agents SDK**, task-specific scores were
+**0.5, 0.5, 0.0** across repeat logical runs 1–3 — the only unstable row among
+24 representative targeted repeats (23/24 stable under the frozen score).
+
+Symptom: partial pass then full fail at the task-specific metric layer.
+Root cause: **`model_capability`**. Secondary: **`repeat_inconsistency`**.
+Narrow claim: fixed-protocol run-to-run variation on this E2 anchor without
+schema or infrastructure symptoms on the adjudicated rows.
+**Not** an overall E2 framework ranking.
+
+### F2 — E5 valid-sweep failure patterns (CrewAI, LangGraph)
+
+On **valid E5 sweeps**, CrewAI final rows show five **`missing_required_action`**
+and one **`invalid_arguments`**; LangGraph shows five **`invalid_arguments`** and
+one **`missing_required_action`**.
+
+Symptom: E5 failure classes per v0.3 semantics.
+Root cause: **`model_capability`** (one illustrative example per pattern).
+Secondary: **`tool_plan_error`**, **`tool_arg_error`**; optional pattern-level
+**`cross_framework_divergence`**.
+Narrow claim: dominant E5 failures on valid sweeps are missing required actions
+or invalid tool arguments, not passed response-contract with wrong final state.
+Select at most one traceable example per pattern in case-study text.
+
+### F3 — E5 OpenAI Agents SDK rows (failure examples only)
+
+Among **OpenAI Agents SDK** E5 valid final rows: four **`missing_required_action`**,
+one **`invalid_arguments`**. These counts describe semantic symptoms and include
+E5-004; they do not assign a second primary root cause to that row.
+
+Root cause: **`model_capability`** with tool-plan / tool-arg tags for the four
+rows other than E5-004. E5-004 is excluded from this primary attribution and
+uses **`model_formatting`** in F5, following the frozen taxonomy precedence.
+Narrow claim: individual rows may illustrate E5 failure-class semantics.
+**Non-claim:** the OpenAI E5 sweep is **invalid** for cross-framework comparison
+(one final **`error`** row — see F4 and claim C5).
+
+### F4 — E5 infrastructure error boundary (E5-003)
+
+On **E5-003** / **OpenAI Agents SDK** / repeat 1, attempt 2 (after one
+documented infrastructure-eligible retry) remained **`tool_runtime_failure`**.
+
+Symptom: harness **`error`**, not agent **`fail`**.
+Root cause: **`infrastructure`**. Severity P3.
+Narrow claim: preserve both attempts — retry shows policy compliance; final row
+is an error disposition, not a scored agent failure comparable to F2/F3 rows.
+
+### F5 — Formatting vs capability (schema-invalid rows)
+
+Four schema-invalid final rows: **E1-REVIEW-003** (CrewAI), **E1-REVIEW-007**
+(CrewAI), **H1-REVIEW-006** (OpenAI Agents SDK), **E5-004** (OpenAI Agents SDK).
+
+Symptom: evaluator-derived **`output_schema_invalid`** in the metrics layer.
+Root cause: **`model_formatting`**. Severity P2.
+Narrow claim: structural output failure is the single primary attribution for
+E5-004 even though F3 also records its E5 semantic symptom; other rows remain
+separate from content gold mismatch unless they also fail scored content metrics.
+
+### F6 — H4 exact-match interpretation boundary
+
+**H4** across all frameworks: **0/30** full-case passes across 30 scored
+observations: 24 main observations (8 cases × 3 frameworks) plus 6
+targeted-repeat observations (1 representative case × 3 frameworks × 2
+additional repeats).
+
+Symptom: zero full-case pass under the frozen exact normalized-set H4 metric.
+Root cause: **provisional `evaluator_or_gold`** because exact-match phrasing
+sensitivity remains a limitation; no single causal attribution is established.
+Narrow claim: no full-case H4 pass in this pilot under the frozen metric.
+**Non-claim:** this does not mean models extracted no content and does not prove a
+single shared model or evaluator root cause. Chloe approved C4 with a
+non-blocking phrasing reservation.
 
 ## Targeted repeats
 
