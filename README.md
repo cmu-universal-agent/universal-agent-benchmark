@@ -230,8 +230,9 @@ outside Git.
 
 When the task path is `data/generated/core_pilot/cases`, the runner loads the
 sibling gitignored `gold/` directory and reports deterministic content metrics
-for H1, H2, H4, H5, E1, E2, and E3. E5 remains on its dedicated response-contract
-and simulator-state evaluator.
+for H1, H2, H4, E1, E2, and E3. H5 reports boundary-action agreement and
+requires owner-provided human criterion annotations for final aggregation. E5
+remains on its dedicated response-contract and simulator-state evaluator.
 
 Formal reruns are infrastructure-only, must target the failed logical run and
 exact repeat, and may not be used to improve a completed model result.
@@ -397,9 +398,9 @@ by `model_name` (legacy rows without `model_name` appear as `unknown`).
 | | Legacy (`verticals/*/task_*.json`) | v1.0 (`schema_version: "1.0"`) |
 |---|---|---|
 | Shape | `task_id`, `vertical`, `prompt`, `metadata` | `case_id`, `input`, `allowed_tools`, `stress_type`, `metadata`, … |
-| Loader | `adapter/task_loader.py` renders v1 `input` into a prompt | Enforces `allowed_tools` on all adapters |
+| Loader | Uses `prompt` directly | Renders `input` into a prompt and carries `allowed_tools` to adapters |
 | Validation | `validate_tasks.py` → `LEGACY` | `validate_tasks.py` → `V1 PASS` |
-| Formal pilot | Regression / smoke | Target format for eight-task pilot under `data/generated/core_pilot/cases/` |
+| Formal pilot | Public regression / smoke only | Frozen r10 case format; public review reconstruction uses `data/generated/core_pilot/cases/` |
 
 After migration: `scripts/validate_tasks.py --require-v1` exits non-zero if any
 legacy file remains.
@@ -473,10 +474,12 @@ candidate is not authorized for public release until the owner grants that
 separate permission. This is the formal proposal-aligned results view: it
 filters by vertical, task, framework, and metric; displays task-specific frozen
 scores and a Framework Suitability Matrix; and keeps process success, schema
-validity, latency, and cost as separate comparison dimensions. Non-E5 primary
-scores use the frozen evaluator mean. E5 uses final-state pass rate, and an
-invalid sweep is visibly excluded from cross-framework comparison. The
-dashboard does not manufacture a composite score or overall winner.
+validity, latency, and cost as separate comparison dimensions. It also shows
+filter-aligned targeted-repeat history for one representative case per task,
+with three observations per framework. Non-E5 primary scores use the frozen
+evaluator mean. E5 uses final-state pass rate, and an invalid sweep is visibly
+excluded from cross-framework comparison. The dashboard does not manufacture
+a composite score or overall winner.
 
 ### Synthetic Retail/E5 integration dashboard
 
